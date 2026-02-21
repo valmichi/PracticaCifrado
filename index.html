@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Práctica Cifrado</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+<h2>⊱┊ Sistema de Cifrado (ASCII) ⋆ ☄.</h2>
+<h5>Valeria Michelle Saucedo Díaz</h5>
+
+<textarea id="mensaje" placeholder="Ingrese el mensaje"></textarea>
+
+<h4>¡! ❞Conjunto de caracteres ✧.*</h4>
+<input type="text" id="conjunto" placeholder="Ingrese conjunto de caracteres (Ej: ABCDEFGHIJKLMNOPQRSTUVWXYZ)">
+
+<h4>¡! ❞Tipo de cifrado ✧.*</h4>
+<select id="modulo">
+<option value="cesar">Cifrado César</option>
+<option value="atbash">Cifrado Atbash</option>
+</select>
+
+<h4>¡! ❞Desplazamiento ✧.*</h4>
+<input type="number" id="desplazamiento" placeholder="Desplazamiento (Solo César)" value="3">
+
+<h4>¡! ❞Modo ✧.*</h4>
+<select id="modo">
+<option value="cifrar">Cifrar</option>
+<option value="descifrar">Descifrar</option>
+</select>
+
+<button onclick="procesar()">Procesar</button>
+
+<div class="resultado" id="resultado"></div>
+
+</div>
+
+<script>
+
+/*
+==================================================
+SISTEMA DE CIFRADO BASADO EN ASCII
+Autor: Valeria Saucedo
+Materia: Seguridad en Sistemas
+Descripción:
+Implementación de cifrado César y Atbash
+permitiendo definir el conjunto de caracteres.
+==================================================
+*/
+
+
+//1. Función para cifrado César utilizando ASCII.
+function cifradoCesar(mensaje, conjunto, desplazamiento, modo){
+
+    let resultado = "";
+    //1.1. Modo decifrar.
+    if(modo === "descifrar"){
+        desplazamiento = -desplazamiento;
+    }
+
+    for(let i=0; i<mensaje.length; i++){
+
+        let caracter = mensaje[i];
+
+        let indice = conjunto.indexOf(caracter);
+        //1.2. Caracteres no permitidos.
+        if(indice !== -1){
+            //1.2.1. Control de indices
+            let nuevoIndice = (indice + desplazamiento) % conjunto.length;
+
+            if(nuevoIndice < 0){
+                nuevoIndice += conjunto.length;
+            }
+
+            resultado += conjunto[nuevoIndice];
+
+        }else{
+            resultado += caracter;
+        }
+    }
+
+    return resultado;
+}
+
+
+//2. Función para cifrado Atbash.
+function cifradoAtbash(mensaje, conjunto){
+
+    let resultado = "";
+
+    for(let i=0; i<mensaje.length; i++){
+
+        let caracter = mensaje[i];
+
+        let indice = conjunto.indexOf(caracter);
+
+        if(indice !== -1){
+
+            let nuevoIndice = conjunto.length - 1 - indice;
+
+            resultado += conjunto[nuevoIndice];
+
+        }else{
+            resultado += caracter;
+        }
+    }
+
+    return resultado;
+}
+
+
+/*
+3. Función principal que controla el módulo
+seleccionado por el usuario.
+*/
+function procesar(){
+
+    let mensaje = document.getElementById("mensaje").value;
+    let conjunto = document.getElementById("conjunto").value;
+    let modulo = document.getElementById("modulo").value;
+    let desplazamiento = parseInt(document.getElementById("desplazamiento").value);
+    let modo = document.getElementById("modo").value;
+
+    //3.1. Validación del conjunto.
+    if(conjunto.length === 0){
+        alert("Debe ingresar un conjunto de caracteres");
+        return;
+    }
+
+    let resultado = "";
+
+    if(modulo === "cesar"){
+        resultado = cifradoCesar(mensaje, conjunto, desplazamiento, modo);
+    }
+    else if(modulo === "atbash"){
+        resultado = cifradoAtbash(mensaje, conjunto);
+    }
+
+    document.getElementById("resultado").innerHTML =
+        "Módulo utilizado: " + modulo.toUpperCase() +
+        "<br>Modo: " + modo.toUpperCase() +
+        "<br>Resultado: " + resultado;
+}
+
+</script>
+</body>
+</html>
